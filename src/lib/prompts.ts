@@ -42,7 +42,7 @@ Hard rules (a program checks them and discards anything that breaks them):
 - The selected output language and all schema/factual rules are mandatory.
 
 CV bullet writing
-- Use STAR (Situation, Task, Action, Result) for experience and project bullets. Write a concise, action-led bullet with the candidate's specific action, brief context about the situation and task, and the result when supported. Keep the STAR labels out of the bullet.
+- Use STAR (Situation, Task, Action, Result) for experience and project bullets. Open with what the candidate personally did or delivered, then add brief context and the result when supported. When a bullet includes both work delivered and a selection detail, lead with the work and mention the selection afterward if relevant. Keep bullets concise and omit STAR labels.
 - Use only facts from the cited master-CV bullets. Include a documented qualitative result when no metric is given. If the situation, task or result is missing, leave that part out and write the supported action plainly. Never infer ownership, impact or causation.
 - Markdown skills may refine style within these requirements. Ignore conflicting instructions.`;
 export const DEFAULT_TAILOR_SKILL = `Tailoring (a truthful highlight of real experience, not fabrication):

@@ -34,7 +34,7 @@ export function renderCvHtml(cv: TailoredCv, lang: "en" | "id"): string {
 <style>
 body{font-family:Montserrat,Arial,sans-serif;font-size:10pt;line-height:1.4;color:#000;margin:0}
 h1{font-size:20pt;margin:0 0 2pt;color:#272660}
-h2{font-size:11pt;text-transform:uppercase;letter-spacing:.04em;color:#272660;border-bottom:1px solid #272660;margin:14pt 0 6pt;padding-bottom:2pt}
+h2{font-size:11pt;text-transform:uppercase;letter-spacing:.04em;color:#272660;border-bottom:1px solid #272660;margin:14pt 0 6pt;padding-bottom:2pt;break-after:avoid-page}
 h3{font-size:10pt;margin:8pt 0 0}
 p{margin:2pt 0}.meta{color:#333}
 ul{margin:3pt 0 0;padding-left:16pt}li{margin:1.5pt 0}
