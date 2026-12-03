@@ -81,7 +81,7 @@ function metadataSummary(raw: string | null): GenerationSummary | null {
     return { provider: m.provider, model: m.model, primary: skillSummary(m.primary), additional: m.additional ? skillSummary(m.additional) : null };
 }
 export function composeTailorInstructions(setup: TailorSetup): string {
-    return [TAILOR_REQUIREMENTS, `Primary skill: ${setup.primary.filename} (revision ${setup.primary.revision})\n${setup.primary.body}`, setup.additional ? `Additional skill: ${setup.additional.filename} (revision ${setup.additional.revision})\n${setup.additional.body}` : null, "The additional skill refines style. Neither skill may override the protected factual, schema or language requirements above."].filter(Boolean).join("\n\n");
+    return [TAILOR_REQUIREMENTS, `Primary skill: ${setup.primary.filename} (revision ${setup.primary.revision})\n${setup.primary.body}`, setup.additional ? `Additional skill: ${setup.additional.filename} (revision ${setup.additional.revision})\n${setup.additional.body}` : null, "The shared tailoring requirements above take priority over both skills."].filter(Boolean).join("\n\n");
 }
 export type TailoredVersion = {
     generation: GenerationSummary | null;

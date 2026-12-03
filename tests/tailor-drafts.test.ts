@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createAccountFixture } from './helpers/accounts';
+import { getAiConfig } from '@/lib/ai-settings';
+import { createSkill, selectSkills } from '@/lib/cv-skills';
 import { getAccountDb } from '@/lib/db';
 import { saveMasterCv } from '@/lib/cv/parse';
 import { generateDraft, saveDraft, finalizeDraft, getDraft } from '@/lib/tailor/drafts';
@@ -12,6 +14,14 @@ vi.mock('@/lib/tailor/pdf', () => ({ htmlToPdf: vi.fn(async () => Buffer.from('%
 let f: ReturnType<typeof createAccountFixture>;
 beforeEach(() => { f = createAccountFixture(); getAccountDb(f.member).prepare("INSERT INTO jobs(url,source,company,title,description) VALUES ('u','other','Acme','Role','Posting')").run(); saveMasterCv(f.member, { basics: { name: 'A', email: '', phone: '', location: '', links: [] }, summary: 'Real', experience: [], projects: [], education: [], skills: [], certifications: [], languages: [] }); vi.mocked(askJson).mockResolvedValue({ summary: 'Draft', experience: [], projects: [], skillIds: [], coverLetter: 'Letter', answers: [] }); vi.mocked(htmlToPdf).mockClear(); });
 afterEach(() => f.cleanup());
+it('sends shared STAR guidance when generating a draft with a custom primary skill', async () => {
+    const skill = createSkill(f.owner, { filename: 'custom.md', body: 'Use plain language.' });
+    selectSkills(f.owner, { primarySkillId: skill.id, additionalSkillId: null, revision: getAiConfig().revision });
+
+    await generateDraft(f.member, 1, [], null);
+
+    expect(vi.mocked(askJson).mock.lastCall?.[1].system).toMatch(/STAR \(Situation, Task, Action, Result\)[\s\S]*Primary skill: custom\.md/);
+});
 it('saves and finalizes an existing portfolio draft without rejecting its approved links', async () => {
     saveSettings(f.member, { profile: { portfolioUrl: 'https://portfolio.example', links: ['https://github.com/example'] } });
     const d = await generateDraft(f.member, 1, [], null);
